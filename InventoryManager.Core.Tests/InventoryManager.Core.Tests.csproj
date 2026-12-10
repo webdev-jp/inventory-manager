@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Compile Include="..\InventoryManager.App\AssignmentClearSelection.cs" Link="AssignmentClearSelection.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <None Include="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\OperatorIdentity.ps1" Link="OperatorIdentity.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\OnboardingCloud.ps1" Link="OnboardingCloud.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\ProfileRepairCloud.ps1" Link="ProfileRepairCloud.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\InventoryManager.Core\InventoryManager.Core.csproj" />
+  </ItemGroup>
+
+</Project>

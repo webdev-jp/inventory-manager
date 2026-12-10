@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Product>Inventory Manager</Product>
+    <AssemblyTitle>Inventory Manager Core</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.DirectoryServices" Version="10.0.12" />
+    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.12" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup><EmbeddedResource Include="Offboarding\AutomaticOffboarding.ps1" /><EmbeddedResource Include="Auditing\DiagnosticAudit.ps1" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Security\ExampleSigning.cer" /><EmbeddedResource Include="Ad\NameChangeWindowsLogoff.ps1" /></ItemGroup>
+</Project>
+

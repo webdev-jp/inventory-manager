@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <Content Include="..\OnboardingApplication.ps1"><Link>OnboardingApplication.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\OnboardingWorker.ps1"><Link>OnboardingWorker.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\tools\Setup-OnboardingAutomation.ps1"><Link>tools\Setup-OnboardingAutomation.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <ProjectReference Include="..\InventoryManager.Core\InventoryManager.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\ReturnToWorkCloud.ps1"><Link>ReturnToWorkCloud.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\ProfileRepairCloud.ps1"><Link>ProfileRepairCloud.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\OnboardingCloudSetup.ps1"><Link>OnboardingCloudSetup.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\OperatorIdentity.ps1"><Link>OperatorIdentity.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\OnboardingCloud.ps1">
+      <Link>OnboardingCloud.ps1</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\CloudAccessQueue.ps1">
+      <Link>CloudAccessQueue.ps1</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    
+    <Content Include="..\Offboarding2026.ps1">
+      <Link>Offboarding2026.ps1</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    
+    <Content Include="..\UserAccessViewer-GUI.ps1">
+      <Link>UserAccessViewer-GUI.ps1</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    
+    <Content Include="..\docs\inventory-manager-guide.html">
+      <Link>docs\inventory-manager-guide.html</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>inventory.ico</ApplicationIcon>
+    <Product>Inventory Manager</Product>
+    <AssemblyTitle>Inventory Manager</AssemblyTitle>
+  </PropertyGroup>
+
+  
+  <Target Name="DeployMonthlyReportRunner" AfterTargets="Publish" Condition="'$(PublishProfile)' == 'ClickOnce'">
+    <ItemGroup>
+      <MonthlyRunnerRoot Include="$(TargetDir)*.exe;$(TargetDir)*.dll;$(TargetDir)*.json" />
+      <MonthlyRunnerRuntime Include="$(TargetDir)runtimes\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MonthlyRunnerRoot)" DestinationFolder="$(PublishUrl)MonthlyReportRunner" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(MonthlyRunnerRuntime)" DestinationFolder="$(PublishUrl)MonthlyReportRunner\runtimes\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
